@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seabird-ctd-processing"
+version = "0.1.0"
+description = "Process Sea-Bird CTD casts from raw .hex to binned profiles, as SBE Data Processing does"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Hal Bradbury" }]
+dependencies = [
+    # Pinned: the package is young and its API changed at v3. Run `sbe-process check`
+    # on a known cast before moving the pin.
+    "seabirdscientific==3.1.2",
+    "gsw",
+    "numpy",
+    "pandas",
+    "seawater",
+    "xarray",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+sbe-process = "seabird_ctd_processing:main"
+
+[project.urls]
+Repository = "https://github.com/HalBradbury/SeaBird-CTD-Processing"
+
+[tool.setuptools]
+py-modules = ["seabird_ctd_processing"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

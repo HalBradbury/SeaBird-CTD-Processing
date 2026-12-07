@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Packaging
+build/
+dist/
+*.egg-info/
+
+# Cast data are not committed
+*.hex
+*.cnv
+*.xmlcon
+*.con
+
+# macOS
+.DS_Store
